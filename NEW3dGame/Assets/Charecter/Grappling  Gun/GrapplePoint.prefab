@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 3103406029086963908}
   - component: {fileID: 6271273410248275682}
   m_Layer: 3
-  m_Name: Cube (1)
+  m_Name: GrapplePoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

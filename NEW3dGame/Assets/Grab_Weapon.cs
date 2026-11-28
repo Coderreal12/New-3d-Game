@@ -1,5 +1,6 @@
 
 
+using Unity.VisualScripting;
 using UnityEngine;
 
 using UnityEngine.InputSystem;
@@ -26,18 +27,20 @@ public class Grab_Weapon : MonoBehaviour
     //tempoary variables
     private Transform TempTransform;
     private Rigidbody TempRigidBody;
-
+    private GameObject TempGame;
+    private string Type;
 
     private void Start()
     {
-        
+
     }
 
     private void Update()
     {
         SendRay();
-        MakeShader();
+        // MakeShader();
         Hold();
+
 
     }
 
@@ -45,23 +48,23 @@ public class Grab_Weapon : MonoBehaviour
     {
         //Gets the mouse position.
         Vector3 pos = Mouse.current.position.ReadValue();
-       //Makes the ray
+        //Makes the ray
         Ray ray = Camera.main.ScreenPointToRay(pos);
 
-        
-       
+
+
         Touching = Physics.Raycast(ray, out Hit, RaycastDis, LayerMask.GetMask("Gun"));
         Debug.DrawRay(ray.origin, ray.direction * RaycastDis, Color.red);
 
-        if (Touching && Mouse.current.leftButton.wasPressedThisFrame)
+        if (Touching && Mouse.current.leftButton.wasPressedThisFrame && !Equip )
         {
             SetVariables();
             Equip = true;
         }
-        
-       
-        
-       
+
+
+
+
     }
 
     private void MakeShader()
@@ -76,22 +79,50 @@ public class Grab_Weapon : MonoBehaviour
         }
     }
 
-    
+
 
     private void Hold()
     {
         if (Equip)
-        {      
+        {
             SendToPos();
         }
-         if ( Equip && Keyboard.current.fKey.isPressed)
+        if (Equip && Keyboard.current.fKey.isPressed)
         {
             Equip = false;
             ResetVariables();
-            
+
         }
-        
+
     }
+    public bool CheckType(string Compare)
+    {
+        //If Holding An object
+
+        if (Equip && TempGame.CompareTag(Compare)) 
+        {
+            return true;
+        }
+        //If it is not the same as compare then return false.
+        else
+        {
+            return false;
+        }
+
+    }
+
+    //If Not having an item Equiped Return false.
+
+        
+
+
+        
+        
+        
+        
+    
+
+
 
     //START OF HOLDING FUNCTION.
 private void SetVariables()
@@ -99,7 +130,7 @@ private void SetVariables()
         TempTransform = Hit.collider.GetComponent<Transform>();
         TempRigidBody = Hit.collider.GetComponent<Rigidbody>();
         colliders = Hit.collider.GetComponents<Collider>();
-        
+        TempGame = TempTransform.gameObject;
 
         
     }
@@ -135,6 +166,7 @@ private void SetVariables()
 
         TempTransform = null;
         TempRigidBody = null;
+        TempGame = null;
     }
 
 

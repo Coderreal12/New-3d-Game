@@ -200,9 +200,6 @@ public class Player_Movent : MonoBehaviour
         transform.eulerAngles = new Vector3(transform.eulerAngles.x, pivot.eulerAngles.y, transform.eulerAngles.z);
         
     }
-
-
-
     private void flop()
     {
 
@@ -212,11 +209,10 @@ public class Player_Movent : MonoBehaviour
         }
 
     }
-
     private void SetGrappl()
     {
 
-        if (grappl.Holding)
+        if (grappl.isPulling)
         {
             FromGrapple = PlayerRigid.linearVelocity; 
         }
@@ -233,7 +229,7 @@ public class Player_Movent : MonoBehaviour
         {
             PlayerRigid.AddRelativeForce(new Vector3(0, 0, 1 * Speed * temp));
         }
-else if (movement.x != 0 && !jump.Grounded && !grappl.Holding || movement.y != 0 && !jump.Grounded && !grappl.Holding)
+else if (movement.x != 0 && !jump.Grounded && !grappl.isPulling || movement.y != 0 && !jump.Grounded && !grappl.isPulling)
         {
             Debug.Log(" I am sadly moving slowly");
             Vector3 tempo = new Vector3(PlayerRigid.linearVelocity.x, 0, PlayerRigid.linearVelocity.z);
@@ -242,7 +238,7 @@ else if (movement.x != 0 && !jump.Grounded && !grappl.Holding || movement.y != 0
             FromGrapple /= DivideSpeed ;
         }
 
-        else if (movement.x != 0 && !jump.Grounded && grappl.Holding|| movement.y != 0 && !jump.Grounded && grappl.Holding)
+        else if (movement.x != 0 && !jump.Grounded && grappl.isPulling || movement.y != 0 && !jump.Grounded && grappl.isPulling)
         {
             Debug.Log("I should not be moving sloly");
             float speed = Vector3.Magnitude(PlayerRigid.linearVelocity) * 1.3f;
@@ -253,7 +249,6 @@ else if (movement.x != 0 && !jump.Grounded && !grappl.Holding || movement.y != 0
         
 
     }
-
     private void MoveShift()
     {
         SetGrappl();
@@ -265,23 +260,22 @@ else if (movement.x != 0 && !jump.Grounded && !grappl.Holding || movement.y != 0
             PlayerRigid.AddRelativeForce(new Vector3(movement.x * Speed * temp, 0,  movement.y * Speed * temp));
         }
         //If not add the new speed.
-        else if (movement.x != 0 && !jump.Grounded && !grappl.Holding || movement.y != 0 && !jump.Grounded && !grappl.Holding)
+        else if (movement.x != 0 && !jump.Grounded && !grappl.isPulling || movement.y != 0 && !jump.Grounded && !grappl.isPulling)
         {
            Vector3 tempo = new Vector3(PlayerRigid.linearVelocity.x, 0, PlayerRigid.linearVelocity.z);
             PlayerRigid.AddRelativeForce(new Vector3(movement.x * Speed * AirMult * temp, 0, movement.y * Speed * AirMult * temp ));
             PlayerRigid.linearVelocity = PlayerRigid.linearVelocity - tempo + new Vector3(FromGrapple.x, 0, FromGrapple.z);
           //  PlayerRigid.linearVelocity = new Vector3(Mathf.Clamp(PlayerRigid.linearVelocity.x, -1 * Lin, Lin), PlayerRigid.linearVelocity.y, Mathf.Clamp(PlayerRigid.linearVelocity.z, -1 * Lin, Lin));
         }
-        else if (movement.x != 0 && !jump.Grounded && grappl.Holding || movement.y != 0 && !jump.Grounded && grappl.Holding)
+        else if (movement.x != 0 && !jump.Grounded && grappl.isPulling || movement.y != 0 && !jump.Grounded && grappl.Holding)
         {
             float speed = Vector3.Magnitude(PlayerRigid.linearVelocity) * 1.3f;
-            PlayerRigid.AddRelativeForce(new Vector3(0, 0, 1 * Speed * AirMult * temp * 0.1f - speed) );
+            PlayerRigid.AddRelativeForce(new Vector3(movement.x * Speed * AirMult * temp * 0.1f - speed, 0, movement.y * Speed * AirMult * temp * 0.1f - speed) );
             
         }
 
 
     }
-
     public void SlideSpeed(ref bool done, float duration, float temp)
     {
 
