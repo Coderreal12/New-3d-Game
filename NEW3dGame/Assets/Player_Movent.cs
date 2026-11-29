@@ -270,7 +270,7 @@ else if (movement.x != 0 && !jump.Grounded && !grappl.isPulling || movement.y !=
         else if (movement.x != 0 && !jump.Grounded && grappl.isPulling || movement.y != 0 && !jump.Grounded && grappl.Holding)
         {
             float speed = Vector3.Magnitude(PlayerRigid.linearVelocity) * 1.3f;
-            PlayerRigid.AddRelativeForce(new Vector3(movement.x * Speed * AirMult * temp * 0.1f - speed, 0, movement.y * Speed * AirMult * temp * 0.1f - speed) );
+            PlayerRigid.AddRelativeForce(new Vector3(0, 0, 1 * Speed * AirMult * temp * 0.1f - speed) );
             
         }
 
