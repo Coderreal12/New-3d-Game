@@ -1,5 +1,44 @@
 3d 3rd person Parkour game!
 
+
+Week 2: 
+This week was another sucsess I learend even MORE things that last week with more features and things to do. For example I modled these two guns and Grappling hook: 
+
+<img width="287" height="297" alt="image" src="https://github.com/user-attachments/assets/9e17557d-6def-48e2-b6f6-2c7e74efe39c" />
+
+<img width="393" height="460" alt="image" src="https://github.com/user-attachments/assets/8a945304-7754-4808-a993-6cd71aedd436" />
+
+This week I leanred how to:
+- Use Raycasts for weapons
+- Use different physics systems
+- Model Better Weapons
+-  A pickup system.
+- Better camera system
+
+First, I learned how to make a raycasts and Utilzied the Hit.point that gives you the point in which the raycast hit. I used this for my grappling hook mechinism where you can grapple and swing  around the map.
+
+<img width="851" height="573" alt="image" src="https://github.com/user-attachments/assets/e7a7a2f1-a7d0-40d5-bb3a-0821045d4896" />
+
+I also Leanred how to use differnt physcis systems by using the spring joint instead of just programming it myself.
+
+I also leanred how to model better weapons in blender.
+
+For the pickup system I made a bool to see if it is carrying one object or the other.
+
+And lastly the camera system!
+This was probably the best thing that I made.
+It works by zooming in when in a corridor and zooming out when not.
+<img width="670" height="422" alt="image" src="https://github.com/user-attachments/assets/4e63303f-c0c9-4bd9-85d0-697e9c2fd201" />
+
+
+In summary this week was a great week for me to learn Everything!
+
+
+
+
+
+
+
 Week 1:
 This week was a great success with me learning a ton of new things. While the game is a bit... Unfinished, that was becasue I didnt have a lot of time to make things, this next week I will add a TON new features
 The Game Consists of a player:
